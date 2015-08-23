@@ -80,5 +80,12 @@ Package Selection for the target  --->
                       ...
 ```
 
+targetFS target need root privilege to build.
 
+# First build
 
+There are other bugs, but you should pass the first build here.
+
+```
+make
+```
