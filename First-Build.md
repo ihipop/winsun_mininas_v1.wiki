@@ -12,7 +12,9 @@ This is a toolchain compatibility bug.
 
 This will extract the source code of `bison` target into `project_build_i686` folder.
 
-`vim project_build_i686/IntelCE/bison-29.0.12344.325128/bison-2.4.2/lib/stdio.in.h +122`
+```
+vim project_build_i686/IntelCE/bison-29.0.12344.325128/bison-2.4.2/lib/stdio.in.h +122
+```
 
 Wrap line 122 with macros:
 
