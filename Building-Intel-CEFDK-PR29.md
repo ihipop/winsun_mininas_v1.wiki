@@ -17,4 +17,14 @@ The installation should follow this order:
 3. cefdk
 4. media or xwindow, the order doesn't matter.
 
-# 
+# Layout Directories
+
+```
+[PROJECT DIR]
+    iso         # directory, for mounting ISO
+    PR_29       # directory, put all six ISO images here
+    workspace   # directory, we will work here  
+```
+
+
+
