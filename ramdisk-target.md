@@ -54,7 +54,35 @@ Enable switch_root in line 564
 CONFIG_SWITCH_ROOT=y
 ```
 
-save and exit.
+Save and exit.
+
+Edit busybox make file
+
+```
+vim project_build_i686/IntelCE/busybox-29.0.12344.325128/mk/busybox.mk +8
+```
+
+change:
+
+```
+    @tar -czf $(BUILD_DEST)/bin/busybox_install.tar.gz $(BUSYBOX_UTILS_INSTALL_ROOT)/*
+```
+
+to 
+
+```
+    tar -czf $(BUILD_DEST)/bin/busybox_install.tar.gz -C $(BUSYBOX_UTILS_INSTALL_ROOT) .
+```
+
+WARNING: for makefile, all commands must be preceded by tab, not space. In vim, the leading spaces in command line will be highlighted with red color. Vim command `:set noexpandtab` will cure if your vim expand tab into spaces by default.
+
+save and exit. re-make busybox.
+
+`make busybox`
+
+Now, `busybox-install.tar.gz` should have the right format.
+
+
 
 
 
