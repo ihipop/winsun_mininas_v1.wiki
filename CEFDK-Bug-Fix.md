@@ -1,0 +1,50 @@
+# Create buildroot config file
+
+`make defconfig`
+
+This will generate a `.config` file from `.defconfig` file and the builtroot configuration system.
+
+# Fix bison bug
+
+This is a toolchain compatibility bug.
+
+`make bison-unpackage`
+
+This will extract the source code of `bison` target into `project_build_i686` folder.
+
+`vim project_build_i686/IntelCE/bison-29.0.12344.325128/bison-2.4.2/lib/stdio.in.h +122`
+
+Wrap line 122 with macros:
+
+```
++ #if defined(__GLIBC__) && !defined(__UCLIBC__) && !__GLIBC_PREREQ(2,16)
+  __GL_WARN_ON_USE(gets, "gets is a security hole - use fgets instead");
++ #endif
+```
+
+save and exit.
+
+# Fix fakeroot_ng bug
+
+`vim Makefile +285`
+
+comment out the original `FAKEROOT_NG_CMD` definition line, and add a new line as follows.
+
+```
+# FAKEROOT_NG_CMD=LD_LIBRARY_PATH=$(LD_LIBRARY_PATH):$(FSROOT)/lib $(BUILD_DEST)/bin/fakeroot_ng -p$(STATE_FILE)
+FAKEROOT_NG_CMD=LD_LIBRARY_PATH=$(LD_LIBRARY_PATH):$(FSROOT)/lib fakeroot-ng -p$(STATE_FILE)
+```
+
+Making sure you have installed fakeroot-ng on Ubuntu PC.
+
+The fakeroot_ng in the CEFDK will cause segmentation fault. Don't know the exact reason. But we can use the fakeroot-ng on host pc as workaround solution.
+
+fakeroot is required in building ramdisk as well as full target file system disk images. It 'fools' the program to consider it has the root priviledge to proceed.
+
+# Deselect TargetFS build target
+
+
+
+
+
+
