@@ -20,11 +20,31 @@ The installation should follow this order:
 # Layout Directories
 
 ```
-[PROJECT DIR]
+<PROJECT_DIR>
     iso         # directory, for mounting ISO
     PR_29       # directory, put all six ISO images here
     workspace   # directory, we will work here  
 ```
 
+`cd` into the PROJECT_DIR
+
+```
+$ sudo mount -t iso9660 -o loop PR_29/IntelCE-BASE-29.0.12364.325671.iso iso
+$ iso/installer -d workspace
+
+[accept license]
+
+$ sudo umount iso
+```
+
+Repeat this procedure until all five ISOs are installed, then:
+
+`cd workspace/IntelCE-29.0.12364.325671`
+
+This directory is mentioned as build root. We will issue `make` command here in most case.
+
+ 
+
+ 
 
 
