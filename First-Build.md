@@ -91,3 +91,22 @@ There are other bugs, but you should pass the first build here.
 ```
 make
 ```
+This takes around 40 to 50 minutes.
+
+All built binaries are located in `binaries/IntelCE` directory. 
+
+```
+bzImage - kernel
+genXXX.bin - nor flash image (or part of it)
+ramdisk.ext2 & ramdisk.ext2.tar.gz - ramdisk and gzipped version
+TargetFS.ext2 & TargetFS.tar & TargetFS.tar.gz - TargetFS (rootfs), it's tar ball and gzipped tar ball.
+redboot.bin - redboot image
+
+other - I have no idea.
+```
+
+There are fundamental error in ramdisk file. We'll fix it later.
+
+# targetFS target
+
+If you want to build targetFS solely (`make targetFS`), you need to use sudo. Otherwise the `create_image.sh` shell script will complain (pid not 0) and fail. But if you issue `make`, `make all` or `make world` to build all targets, it may succeed. This is (probably) because other targets depends on this one and persistent fakeroot takes effect.
