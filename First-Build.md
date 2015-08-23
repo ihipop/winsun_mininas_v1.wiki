@@ -62,7 +62,7 @@ if (card->ext_csd.rev > 5) {
 to 
 
 ```
-if (card->ext_csd.rev > **7**) {
+if (card->ext_csd.rev > 7) {
 ```
 
 This bug will prevent kernel loading mmc driver.
