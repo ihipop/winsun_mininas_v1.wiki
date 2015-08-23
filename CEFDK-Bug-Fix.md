@@ -41,6 +41,26 @@ The fakeroot_ng in the CEFDK will cause segmentation fault. Don't know the exact
 
 fakeroot is required in building ramdisk as well as full target file system disk images. It 'fools' the program to consider it has the root priviledge to proceed.
 
+# Fix kernel mmc core bug
+
+Extract kernel source
+
+`make kernel-unpackage`
+
+`vim project_build_i686/IntelCE/kernel-29.0.12344.325128/kernel_source/linux-2.6.39/drivers/mmc/core/mmc.c +241`
+
+change
+
+```
+if (card->ext_csd.rev > 5) {
+```
+
+to 
+
+```
+if (card->ext_csd.rev > **7**) {
+```
+
 # Deselect TargetFS build target
 
 
