@@ -82,7 +82,24 @@ Package Selection for the target  --->
                       ...
 ```
 
-targetFS target need root privilege to build.
+targetFS target need root privilege to build. If targetFS is not unchecked, the error logged as:
+
+```
+#####################################################################
+# WARNING WARNING WARNING WARNING WARNING WARNING WARNING WARNING
+#
+# Your UID is not zero meaning you are likely not logged in as root.
+# This script uses commands which most likely need root privileges
+#
+#####################################################################
+mknod: ‘/home/ma/intel/CEFDK/workspace/IntelCE-29.0.12364.325671/project_build_i686/IntelCE/root/dev/initrd’: Operation not permitted
+Command mknod -m 644 /home/ma/intel/CEFDK/workspace/IntelCE-29.0.12364.325671/project_build_i686/IntelCE/root/dev/initrd b 1 250 failed; exiting
+Makefile:70: recipe for target 'image' failed
+make[1]: *** [image] Error 1
+make[1]: Leaving directory '/home/ma/intel/CEFDK/workspace/IntelCE-29.0.12364.325671/project_build_i686/IntelCE/targetFS-29.0.12364.325671'
+package/Makefile.IntelCE.in:76: recipe for target '/home/ma/intel/CEFDK/workspace/IntelCE-29.0.12364.325671/project_build_i686/IntelCE/targetFS-29.0.12364.325671/.built' failed
+make: *** [/home/ma/intel/CEFDK/workspace/IntelCE-29.0.12364.325671/project_build_i686/IntelCE/targetFS-29.0.12364.325671/.built] Error 2
+```
 
 # First build
 
