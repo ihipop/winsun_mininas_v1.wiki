@@ -15,4 +15,4 @@ Explanations:
 
 3. `init=/linuxrc` is also critical for kernel launching the very first init script, without it the kernel will complain; 
 
-4. `ramdisk_size=xxxx` is required if ramdisk is larger than the default settings. I don't know what is the default value, but without the boot  argument, the kernel complains.
+4. `ramdisk_size=xxxx` is required if ramdisk is larger than the default settings. I don't know what is the default value, but without this argument, the kernel complains.
