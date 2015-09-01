@@ -22,5 +22,12 @@ mkdir -p tmp
 mount -o port=2049,nolock,proto=tcp 192.168.199.150:/path/to/nfs/folder tmp
 ```
 
+Now you can `dd` disk image to flash
+```
+dd if=tmp/emmc.img of=/dev/mmcblk0 bs=1M
+```
 
-
+Or you have the gzipped image
+```
+gunzip -c tmp/emmc.img.gz | dd of=/dev/mmcblk0 bs=1M
+```
