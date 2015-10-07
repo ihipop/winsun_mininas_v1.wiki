@@ -62,3 +62,122 @@ minicom works, but many symbols (lines, tabulation symbols, etc) are incorrectly
 
 The first step, `mfh init` command is dangerous. It is the only command you can brick the board. Be sure when you issue this command, there is a reliable power supply to the board.
 
+## Flash CEFDK bootloader
+
+Boot bacelona into CEFDK shell, and:
+
+```
+shell > mfh init 0x400000
+```
+
+A warning displayed, press ENTER to pass it.
+
+Press `Ctrl-A`, then z, then s, choose ymodem in upload list.
+
+Press ENTER. input the full path to gen5_dc2G.bin file and press ENTER.
+
+Waiting for a while, if upload is success, the CEFDK will flash the chip and returns to shell, indicating a success. If upload fails, it's OK. Error message will be displayed in shell and you can try the command again. There is no danger as long as the power supply is good.
+
+Now the mfh list looks like this: 
+
+```
+shell > mfh list
+MFH Entry List
+ Type                   ID Active Offset     Size       Label
+cefdk_s1                00 YES    0x00000000 0x00010000 
+cefdk_s2                00 YES    0x00010000 0x0006F000 
+cefdk_s1h               00 YES    0x0007f000 0x00000800 
+cefdk_s2h               00 YES    0x0007f800 0x00000800 
+user flash              00 NO     0x00400000 0x00000000 
+```
+
+If you reboot the board via `reset` command, the brand new CEFDK will prompt several questions, because platform parameters are lost. You can type `c` to cancel and proceed to next step.
+
+It is not necessary and not recommended to reboot the board now.
+
+## Flash 8051 firmware
+
+The command is:
+
+```
+> mfh add 8051_fw 0
+```
+
+then upload `gen5_pm8051.bin` through ymodem protocol.
+
+Now MFH list looks like this:
+
+```
+shell> mfh list
+MFH Entry List
+ Type                   ID Active Offset     Size       Label
+cefdk_s1                00 YES    0x00000000 0x00010000 
+cefdk_s2                00 YES    0x00010000 0x0006F000 
+cefdk_s1h               00 YES    0x0007f000 0x00000800 
+cefdk_s2h               00 YES    0x0007f800 0x00000800 
+uc8051_fw               00 YES    0x00080800 0x00010000 
+user flash              00 NO     0x00400000 0x00000000 
+```
+
+## Create `cefdk_params` 
+
+`cefdk_params` stores user settings after you issue `settings` command. Much like the BIOS settings in PC.
+
+Do this:
+```
+> settings
+```
+
+There are three sections: About, Standard Features and Advanced Features. 
+
+Actually the default settings are prefect for production. Nothing need to be changed. So just press `F3` to save default settings into flash. 
+
+```
+shell> mfh list
+MFH Entry List
+ Type                   ID Active Offset     Size       Label
+cefdk_s1                00 YES    0x00000000 0x00010000 
+cefdk_s2                00 YES    0x00010000 0x0006F000 
+cefdk_s1h               00 YES    0x0007f000 0x00000800 
+cefdk_s2h               00 YES    0x0007f800 0x00000800 
+uc8051_fw               00 YES    0x00080800 0x00010000 
+cefdk_params            00 YES    0x00090800 0x000005F0 
+user flash              00 NO     0x00400000 0x00000000 
+```
+
+## Create `platform_params`
+
+Add serial number, the serial number is printed on the label on board.
+```
+> mfh add serial_num 801DNN00006
+```
+
+Add P2P UID, p2p uid is 20 characters long. We have no idea what's it for. But if we do not provide this number, each time the board is rebooted, a question will be prompted to ask for it.
+```
+> mfh add p2p_uid 12345678901234567890
+```
+
+Add Ethernet MAC address. The MAC address is also printed on label.
+```
+> mfh add lan_eeprom 0x00 0x1E 0x33 0x10 0x40 0x05
+```
+
+```
+shell> mfh list
+MFH Entry List
+ Type                   ID Active Offset     Size       Label
+cefdk_s1                00 YES    0x00000000 0x00010000 
+cefdk_s2                00 YES    0x00010000 0x0006F000 
+cefdk_s1h               00 YES    0x0007f000 0x00000800 
+cefdk_s2h               00 YES    0x0007f800 0x00000800 
+uc8051_fw               00 YES    0x00080800 0x00010000 
+cefdk_params            00 YES    0x00090800 0x000005F0 
+plat_params             00 YES    0x00090df0 0x00010000 
+user flash              00 NO     0x00400000 0x00000000
+```
+
+
+
+
+
+
