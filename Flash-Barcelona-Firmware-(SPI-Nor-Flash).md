@@ -46,10 +46,19 @@ All entries before kernel have fixed size; the kbl size may change, depending on
 
 It's possible to flash a `splash` screen image file into SPI Nor Flash. This is optional.
 
-# The Procedure
+# Terminal
+
+You need a serial terminal emulator software (such as minicom on linux) to communicate with Barcelona via on-board UART port.
+
+The terminal software must support ymodem protocol for sending files to Barcelona. 
+
+It is recommended to do these steps on Windows, because CEFDK shell seemingly assumes a DOS terminal. 
+
+minicom works, but many symbols (lines, tabulation symbols, etc) are incorrectly displayed.
+
+# Let's Do It
 
 **WARNING**
 
 The first step, `mfh init` command is dangerous. It is the only command you can brick the board. Be sure when you issue this command, there is a reliable power supply to the board.
-
 
