@@ -145,7 +145,14 @@ cefdk_params            00 YES    0x00090800 0x000005F0
 user flash              00 NO     0x00400000 0x00000000 
 ```
 
-## Create `platform_params`
+## Create `plat_params`
+
+platform parameters includes some data that is not a part of BIOS setting but required by CEFDK bootloader, including but not limited to:
+
+1. serial number
+2. part number
+3. p2p uid
+4. eth mac address
 
 Add serial number, the serial number is printed on the label on board.
 ```
@@ -176,8 +183,60 @@ plat_params             00 YES    0x00090df0 0x00010000
 user flash              00 NO     0x00400000 0x00000000
 ```
 
+## Create boot script
 
+issue `script on` command, input boot command as following, press ENTER twice.
 
+```
+shell> script on
+Item not found in mfh table
+No auto script in flash.
+If want to keep current script, please just hit 'Enter'.
+>>> bootkernel -id 0 "console=tty0 console=ttyS0,115200"
+>>> 
+```
 
+Now
+```
+shell> mfh list
+MFH Entry List
+ Type                   ID Active Offset     Size       Label
+cefdk_s1                00 YES    0x00000000 0x00010000 
+cefdk_s2                00 YES    0x00010000 0x0006F000 
+cefdk_s1h               00 YES    0x0007f000 0x00000800 
+cefdk_s2h               00 YES    0x0007f800 0x00000800 
+uc8051_fw               00 YES    0x00080800 0x00010000 
+cefdk_params            00 YES    0x00090800 0x000005F0 
+plat_params             00 YES    0x00090df0 0x00010000 
+script                  00 YES    0x000a0df0 0x00000800 
+user flash              00 NO     0x00400000 0x00000000
+```
 
+## Flash kernel bootloader
 
+```
+> mfh add kernel 0
+```
+
+upload kbl file to flash. This takes quite a few minutes.
+
+Now, the final result is here:
+```
+shell> mfh list
+MFH Entry List
+ Type                   ID Active Offset     Size       Label
+cefdk_s1                00 YES    0x00000000 0x00010000 
+cefdk_s2                00 YES    0x00010000 0x0006F000 
+cefdk_s1h               00 YES    0x0007f000 0x00000800 
+cefdk_s2h               00 YES    0x0007f800 0x00000800 
+uc8051_fw               00 YES    0x00080800 0x00010000 
+cefdk_params            00 YES    0x00090800 0x000005F0 
+plat_params             00 YES    0x00090df0 0x00010000 
+script                  00 YES    0x000a0df0 0x00000800 
+kernel                  00 YES    0x000a15f0 0x00227A30 
+user flash              00 NO     0x00400000 0x00000000
+```
+
+Now you can reboot the board via `reset` command. If either USB bootable disk is plugged or emmc partition is bootable, the board will boot into linux system. Otherwise, it will boot into a shell. 
+
+Observe this in the serial console.
