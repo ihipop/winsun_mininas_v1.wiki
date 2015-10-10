@@ -39,3 +39,9 @@ File systems  --->
       [ ]   NTFS debugging support (NEW)
       [*]   NTFS write support 
 ```
+
+## Enable debugfs 
+```
+Kernel hacking  ---> 
+  [*] Debug Filesystem 
+```
