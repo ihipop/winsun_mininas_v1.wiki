@@ -30,3 +30,12 @@ File systems  --->
     [*]     Ext4 POSIX Access Control Lists
     [*]     Ext4 Security Labels 
 ```
+
+## Enable NTFS support with write
+```
+File systems  --->
+  DOS/FAT/NT Filesystems  --->
+    <*> NTFS file system support
+      [ ]   NTFS debugging support (NEW)
+      [*]   NTFS write support 
+```
