@@ -1,5 +1,10 @@
 # Standard Kernel
 
+## Enable kexec
+```
+Processor type and features  --->
+  [*] kexec system call
+```
 ## Enable devtmpfs
 
 ```
