@@ -14,6 +14,14 @@ Device Drivers  --->
     [ ]   Automount devtmpfs at /dev, after the kernel mounted the rootfs (NEW) 
 ```
 
+## Enable multiple devpts
+```
+Device Drivers  --->
+  Character devices  --->
+    [*] Unix98 PTY support
+    [*]   Support multiple instances of devpts
+```
+
 ## Enable more EXT4 features
 ```
 File systems  --->
