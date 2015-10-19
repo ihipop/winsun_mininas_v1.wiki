@@ -123,3 +123,7 @@ the kbl kernel, which is a bzImage with initrd built-in.
 ```
 
 bzImage is custom kernel for usb drive. ramdisk is the initrd. cmdline is the bootargs. git-short-hash contains current git version. ker-app and ker-rev stores kernel version. kernel_config is the configuration file. linux-2.6.39.tar.gz is cleaned source package. post_inst_hook is hook script for on-target installation. spl and zfs source tarball are also included for building corresponding deb packages on target.
+
+## cefdk
+
+outputs for cefdk build, including bzImage, ramdisk.ext2.tar.gz and lib.modules.full.tar.gz
