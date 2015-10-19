@@ -55,7 +55,7 @@ Both strings will be embedded into the deb package name. The rule is, for exampl
 
 `linux-images-2.6.39[append-to-version]_[revision]_i386.deb`
 
-if `append-to-version` is `-001` and `revision` is `000`, then the deb name should be:
+If `append-to-version` is `-001` and `revision` is `000`, then the deb name should be:
 
 `linux-images-2.6.39-001_000_i386.deb`
 
