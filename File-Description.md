@@ -38,21 +38,22 @@ This script is put in `output/boot` folder and will be called by `post_inst` scr
 
 There are two customizable string in `make-kpkg` command options.
 
-* --append-to-version
-* --revision
+* `--append-to-version`
+* `--revision`
 
- 
+The first string will be concatenated to kernel version (`uname -r`), it will also infect the kernel module and linux header file folder name.
 
-These two files contain strings affect the naming of linux-image and linux-headers package. They also affect the folder names for kernel modules and header files.
+For example, if `--append-to-version=-001` is provided, the kernel version will be `2.6.39-001`. The corresponding kernel module folder will be `/lib/modules/2.6.39-001` and the header file folder will be `/usr/src/linux-headers-2.6.39-001`. Also, in `/boot` folder, you will find `vmlinuz-2.6.39-001`, `System.map-2.6.39-001`, `initrd.img-2.6.39-001`, `config-2.6.39-001`, etc.
 
-The concatenating rule for debian package is:
+**NOTICE:** The dash (`-`) in `-001` is a part of `append-to-version` string. Without it, the kernel version will look like `2.6.39001`. In the project, we use dot (`.`) as the prefix, so the kernel string looks like `2.6.39.001`.
 
-`linux-image-2.6.39.[ker-app]_[ker-rev]_i386.deb`
+It is possible to build different kernel image and headers deb package with different `append-to-version`, and install all of them simultaneously. This is exactly the way the Debian or Ubuntu install kernel and headers packages. The advantages of this scheme, is that, you can install newer kernel or revert to previous one, smoothly.
 
-linux-headers-2.6.39. [ker-app] _ [ker-rev]_i386.deb
+The `revision` string is just a string embedded in the deb package name. It will not affect kernel version string, any kernel-related file name or folder name. If you install another kernel deb package with the same version and `append-to-version` string, but with different revision string, the package management system will simply overwrite the older file, rather than create a new copy. This is probably not what you want and sometimes dangerous. So this string is mainly for developers to tag different kernel or header packages.
 
-for example, if ker-app is `001` and ker-rev is `000` then:
+Both strings will be embedded into the deb package name. The rule is, for example:
 
-linux-image-2.6.39. `001` _ `000` _i386.deb
+`linux-images-2.6.39[append-to-version]_[revision]_i386.deb`
 
-linux-headers-2.6.39. `001` _ `000` _i386.deb  
+
+
