@@ -63,6 +63,16 @@ We store these two strings in file `ker-app` and `ker-rev` respectively. `ker-ap
 
 `ker-app` should be maintained manually by developers. Each time, the kernel source code or configuration are changed, this number should be incremented by 1. It is not suitable to use git hash (or its short version) for this string, because not every git commit change kernel, so there is no need to rebuild all deb packages for kernel image, headers, spl and zfs. Only when kernel is really modified, these files should be updated.
 
+## kbl_kernel_config and kernel_config
+
+These are kernel configuration file for kbl and custom kernel, respectively.
+
+## gzip
+
+This is statically-linked gzip executable (i386). It is put into the repackaged netboot initrd. The busybox executable in the package does not have gzip applet. Replacing it with the statically-linked busybox-i686 will cause other problems. So I built the gzip from source code and pack the executable to initrd.
+
+It is required for tar-ing the target file system or zip the dd image on the fly.
+
 # Cache folder
 
 This folder can be empty initially. After the build script runs for the first time, the following files will be downloaded or built, and are stored here. They are all invariant. So no need to delete them when rebuilding the targets.
