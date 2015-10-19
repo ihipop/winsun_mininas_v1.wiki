@@ -1,4 +1,4 @@
-# `artifacts`
+# artifacts folder
 
 This folder stores 'artifacts', that is, various kinds of files that is used in build process or to be copied to `output` folder. But they themselves are not modified during any process.
 
@@ -63,5 +63,16 @@ We store these two strings in file `ker-app` and `ker-rev` respectively. `ker-ap
 
 `ker-app` should be maintained manually by developers. Each time, the kernel source code or configuration are changed, this number should be incremented by 1. It is not suitable to use git hash (or its short version) for this string, because not every git commit change kernel, so there is no need to rebuild all deb packages for kernel image, headers, spl and zfs. Only when kernel is really modified, these files should be updated.
 
+# Cache folder
 
+This folder can be empty initially. After the build script runs for the first time. The following file will be downloaded or built, and stores here. They are all invariant. So no need to delete them afterward.
+
+```
+26662613   868 -rw-r-----  1 ma ma   883644 Oct 13 14:37 busybox-i686
+28638619   944 -rwxrwxr-x  1 ma ma   964108 Oct 18 12:11 kexec
+28638606   372 -rw-rw-r--  1 ma ma   380875 Jun 25 18:14 kexec-tools-2.0.10.tar.gz
+28638607 12712 -rw-rw-r--  1 ma ma 13014911 May  1  2013 netboot.tar.gz
+28773038   548 -rw-rw-r--  1 ma ma   558098 Jun 26 06:35 spl-0.6.4.2.tar.gz
+28773039  2376 -rw-rw-r--  1 ma ma  2429581 Jun 26 06:36 zfs-0.6.4.2.tar.gz
+```
 
