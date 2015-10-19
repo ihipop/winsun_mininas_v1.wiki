@@ -1,9 +1,9 @@
 # `artifacts` folder
 ```
 busybox-i686.md5 # md5 checksum for busybox-i686
-cmdline.usb #
+cmdline.usb
 diagram.dot
-diagram.ps
+-diagram.ps-
 example-preseed.txt
 gzip
 kbl_kernel_config
