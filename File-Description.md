@@ -55,5 +55,13 @@ Both strings will be embedded into the deb package name. The rule is, for exampl
 
 `linux-images-2.6.39[append-to-version]_[revision]_i386.deb`
 
+if `append-to-version` is `-001` and `revision` is `000`, then the deb name should be:
+
+`linux-images-2.6.39-001_000_i386.deb`
+
+We store these two strings in file `ker-app` and `ker-rev` respectively. `ker-app` only stores the numeric part, without the dot (`.`) prefix. The post_inst script will prefix it when launching `make-kpkg` command. `ker-rev` stores `revision` string, which is only used for developers to differentiate files versions.
+
+`ker-app` should be maintained manually by developers. Each time, the kernel source code or configuration are changed, this number should be incremented by 1. It is not suitable to use git hash (or its short version) for this string, because not every git commit change kernel, so there is no need to rebuild all deb packages for kernel image, headers, spl and zfs. Only when kernel is really modified, these files should be updated.
+
 
 
