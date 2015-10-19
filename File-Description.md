@@ -40,10 +40,12 @@ These two files contain strings affect the naming of linux-image and linux-heade
 
 The concatenating rule for debian package is:
 
-linux-image-2.6.39.[ker-app]_[ker-rev]_i386.deb
-linux-headers-2.6.39.[ker-app]_[ker-rev]_i386.deb
+linux-image-2.6.39. [ker-app] _ [ker-rev] _i386.deb
+
+linux-headers-2.6.39. [ker-app] _ [ker-rev]_i386.deb
 
 for example, if ker-app is `001` and ker-rev is `000` then:
 
 linux-image-2.6.39. `001` _ `000` _i386.deb
+
 linux-headers-2.6.39. `001` _ `000` _i386.deb  
