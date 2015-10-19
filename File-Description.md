@@ -65,7 +65,7 @@ We store these two strings in file `ker-app` and `ker-rev` respectively. `ker-ap
 
 # Cache folder
 
-This folder can be empty initially. After the build script runs for the first time. The following file will be downloaded or built, and stores here. They are all invariant. So no need to delete them afterward.
+This folder can be empty initially. After the build script runs for the first time, the following files will be downloaded or built, and are stored here. They are all invariant. So no need to delete them when rebuilding the targets.
 
 ```
 26662613   868 -rw-r-----  1 ma ma   883644 Oct 13 14:37 busybox-i686
