@@ -36,11 +36,18 @@ This script is put in `output/boot` folder and will be called by `post_inst` scr
 
 ## `ker-app` and `ker-rev`
 
+There are two customizable string in `make-kpkg` command options.
+
+* --append-to-version
+* --revision
+
+ 
+
 These two files contain strings affect the naming of linux-image and linux-headers package. They also affect the folder names for kernel modules and header files.
 
 The concatenating rule for debian package is:
 
-linux-image-2.6.39. [ker-app] _ [ker-rev] _i386.deb
+`linux-image-2.6.39.[ker-app]_[ker-rev]_i386.deb`
 
 linux-headers-2.6.39. [ker-app] _ [ker-rev]_i386.deb
 
