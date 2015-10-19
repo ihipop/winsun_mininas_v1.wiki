@@ -63,17 +63,13 @@ We store these two strings in file `ker-app` and `ker-rev` respectively. `ker-ap
 
 `ker-app` should be maintained manually by developers. Each time, the kernel source code or configuration are changed, this number should be incremented by 1. It is not suitable to use git hash (or its short version) for this string, because not every git commit change kernel, so there is no need to rebuild all deb packages for kernel image, headers, spl and zfs. Only when kernel is really modified, these files should be updated.
 
-## kbl_kernel_config and kernel_config
-
-These are kernel configuration file for kbl and custom kernel, respectively.
-
-## gzip
+## `gzip`
 
 This is statically-linked gzip executable (i386). It is put into the repackaged netboot initrd. The busybox executable in the package does not have gzip applet. Replacing it with the statically-linked busybox-i686 will cause other problems. So I built the gzip from source code and pack the executable to initrd.
 
 It is required for tar-ing the target file system or zip the dd image on the fly.
 
-# Cache folder
+# cache folder
 
 This folder can be empty initially. After the build script runs for the first time, the following files will be downloaded or built, and are stored here. They are all invariant. So no need to delete them when rebuilding the targets.
 
@@ -86,3 +82,44 @@ This folder can be empty initially. After the build script runs for the first ti
 28773039  2376 -rw-rw-r--  1 ma ma  2429581 Jun 26 06:36 zfs-0.6.4.2.tar.gz
 ```
 
+# disc folder
+
+Stores Intel CEFDK PR29 iso images.
+
+# patches folder
+
+Stores cefdk (including kernel) patch files.
+
+# scripts folder
+
+Stores scripting file
+
+# template folder
+
+template folder stores files and folders for building initrd. We build 3 initrd files. One for kbl, which is stored in `kbl_initramfs` subfolder; One for usb boot, which is decompress and re-compress on-the-fly, so there is no template files here. And the last one is for cefdk ramdisk, all required files are stored in `cefdk_initrd` subfolder.
+
+# output folder
+
+There are three subfolders.
+
+## kbl
+
+the kbl kernel, which is a bzImage with initrd built-in.
+
+## boot
+
+```
+-rwxr-xr-x 1 ma ma  3353280 Oct 19 09:14 bzImage
+-rw-rw-r-- 1 ma ma       34 Oct 19 09:14 cmdline
+-rw-rw-r-- 1 ma ma        8 Oct 19 09:14 git-short-hash
+-rw-rw-r-- 1 ma ma        4 Oct 19 09:14 ker-app
+-rw-rw-r-- 1 ma ma    66589 Oct 19 09:14 kernel_config
+-rw-rw-r-- 1 ma ma        4 Oct 19 09:14 ker-rev
+-rw-rw-r-- 1 ma ma 99985216 Oct 19 09:14 linux-2.6.39.tar.gz
+-rwxrwxr-x 1 ma ma      101 Oct 19 09:14 post_inst_hook
+-rw-rw-r-- 1 ma ma 10952522 Oct 19 09:14 ramdisk
+-rw-rw-r-- 1 ma ma   558098 Oct 19 09:14 spl-0.6.4.2.tar.gz
+-rw-rw-r-- 1 ma ma  2429581 Oct 19 09:14 zfs-0.6.4.2.tar.gz
+```
+
+bzImage is custom kernel for usb drive. ramdisk is the initrd. cmdline is the bootargs. git-short-hash contains current git version. ker-app and ker-rev stores kernel version. kernel_config is the configuration file. linux-2.6.39.tar.gz is cleaned source package. post_inst_hook is hook script for on-target installation. spl and zfs source tarball are also included for building corresponding deb packages on target.
