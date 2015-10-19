@@ -1,4 +1,7 @@
-# `artifacts` folder
+# `artifacts`
+
+This folder stores 'artifacts', that is, various kinds of files that is used in build process or to be copied to `output` folder. But they themselves are not modified during any process.
+
 ```
 busybox-i686.md5               # md5 checksum for busybox-i686
 cmdline.usb                    # cmdline for (bootable) usb driver
@@ -18,3 +21,29 @@ preseed.cfg                    # preseeding file for hacked netboot
 spl-0.6.4.2.tar.gz.md5         # md5 checksum for spl source tarball
 zfs-0.6.4.2.tar.gz.md5         # md5 checksum for zfs source tarball
 ```
+
+## `preseeding.cfg`
+
+This is the configuration file for debian installer preseeding. Preseeding is the technique to automate debian installation. We use this file to automate some (but not all) steps in usb-drive based installation.
+
+## `post_inst`
+
+This file is a script file put into the modifiled netboot initrd. At the last stage, select `exit to shell` in debian installation menu (by double click the `ESC` key), run this script manually.
+
+## `post_inst_hook`
+
+This script is put in `output/boot` folder and will be called by `post_inst` script. It is used to further customize the installation process, adding deb packages, adding python packages, deploying web service scripting files, etc.
+
+## `ker-app` and `ker-rev`
+
+These two files contain strings affect the naming of linux-image and linux-headers package. They also affect the folder names for kernel modules and header files.
+
+The concatenating rule for debian package is:
+
+linux-image-2.6.39.[ker-app]_[ker-rev]_i386.deb
+linux-headers-2.6.39.[ker-app]_[ker-rev]_i386.deb
+
+for example, if ker-app is `001` and ker-rev is `000` then:
+
+linux-image-2.6.39.`001`_`000`_i386.deb
+linux-headers-2.6.39.`001`_`000`_i386.deb  
