@@ -1,3 +1,4 @@
+# `artifacts` folder
 ```
 busybox-i686.md5
 cmdline.usb
