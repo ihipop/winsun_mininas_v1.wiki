@@ -31,4 +31,8 @@ jigdo-lite debian-7.9.0-i386-CD-1.jigdo
 
 press ENTER to bypass file scan.
 
-input `http://ftp.cn.debian.org/debian/` when being asked for a mirror link.
+input the following link when being asked for a mirror link.
+
+```
+http://ftp.cn.debian.org/debian/
+```
