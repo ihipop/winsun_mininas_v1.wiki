@@ -3,7 +3,7 @@ The latest release can be directly downloaded from debian site. This doc is inte
 # Install Jigdo
 
 ```
-apt-get install jigdo-file
+sudo apt-get install jigdo-file
 ```
 
 After installation, there will be 3 commands available: jigdo-file, jigdo-lite, and jigdo-mirror. 
