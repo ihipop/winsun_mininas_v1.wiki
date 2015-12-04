@@ -1,3 +1,7 @@
+# Install debian 7.9 from CD
+
+If you are using virtualbox, be sure to allocate all cpu (cores) to your vm BEFORE installing the debian system. Failing to do so may result in the guest machine has only one cpu and can not be modified any more.
+
 # Install `sudo`
 
 `sudo` is required for the build script. It is also recommended to use `sudo` other than `su` to fulfill privileged tasks.
