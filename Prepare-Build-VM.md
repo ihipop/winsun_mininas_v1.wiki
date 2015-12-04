@@ -17,7 +17,7 @@ restart the system
 sudo nano /etc/apt/sources.list
 
 # install git and vim
-sudo apt-get -y install git vim xclip
+sudo apt-get -y install git vim xclip chromium-browser
 ```
 
 # Configure git and github
