@@ -45,8 +45,30 @@ Test your ssh key set up.
 ssh -T git@github.com
 ```
 
-If you are the user, simply clone this repo. If you are a developer, you should fork this repo and clone your own.
+# Checkout Build Script
+
+If you are a user, simply clone this repo. 
+
+If you are a developer, you should fork this repo and clone your own.
 ```
 git clone git@github.com:matianfu/winsun_mininas_v1.git
+```
+
+# Import Intel PR29 CD
+
+```
+cd winsun_mininas_v1
+mkdir disc
+cd disc
+
+# do something here to import disc, scp or wget preferred.
+
+```
+
+# Install dependency
+
+```
+cd winsun_mininas_v1
+./depends.sh
 ```
 
