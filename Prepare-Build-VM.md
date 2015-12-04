@@ -23,6 +23,14 @@ sudo apt-get -y install git vim xclip chromium-browser
 # Configure git and github
 
 ```
+git config --global user.name "yourname"
+git config --global user.email "you@yourmail.com"
+
+# check the result
+git config -l
+```
+
+```
 ssh-keygen -t rsa -b 4096 -C “you@youremail.com"
 ...
 ...
