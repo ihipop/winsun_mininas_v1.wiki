@@ -17,5 +17,10 @@ restart the system
 sudo nano /etc/apt/sources.list
 
 # install git and vim
-sudo apt-get -y install git vim
+sudo apt-get -y install git vim xclip
 ```
+
+# Configure git and github
+
+```
+ssh-keygen -t rsa -b 4096 -C “you@youremail.com"
