@@ -24,3 +24,18 @@ sudo apt-get -y install git vim xclip
 
 ```
 ssh-keygen -t rsa -b 4096 -C “you@youremail.com"
+...
+...
+xclip -sel clip < ~/.ssh/id_rsa.pub
+```
+
+Paste ssh key to your github account.
+
+Test your ssh key set up.
+
+```
+ssh -T git@github.com
+```
+
+
+
