@@ -1,0 +1,21 @@
+# Install `sudo`
+
+`sudo` is required for the build script. It is also recommended to use `sudo` other than `su` to fulfill privileged tasks.
+
+```
+# su
+# apt-get install sudo
+# adduser <username> sudo
+```
+
+restart the system
+
+# Install other tools
+
+```
+# remove CD-ROM in apt source file.
+sudo nano /etc/apt/sources.list
+
+# install git and vim
+sudo apt-get -y install git vim
+```
