@@ -45,5 +45,8 @@ Test your ssh key set up.
 ssh -T git@github.com
 ```
 
-
+If you are the user, simply clone this repo. If you are a developer, you should fork this repo and clone your own.
+```
+git clone git@github.com:matianfu/winsun_mininas_v1.git
+```
 
