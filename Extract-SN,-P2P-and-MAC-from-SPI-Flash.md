@@ -90,3 +90,17 @@ mac : 0x195830 / 1660976 (6)
 p2p : 0x19e780 / 1697664 (20)
 s/n : 0x19e7e0 / 1697760 (11)
 ```
+
+# Command
+
+
+
+For S/N
+```
+root@winsuntech:~# dd if=/dev/mtdblock0 of=file bs=1 skip=1697760 count=11                                                                                                 
+11+0 records in
+11+0 records out
+11 bytes (11 B) copied, 0.00287021 s, 3.8 kB/s
+root@winsuntech:~# cat file
+801DNN00006root@winsuntech:~# 
+```
