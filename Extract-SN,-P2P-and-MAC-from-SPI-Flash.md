@@ -93,7 +93,26 @@ s/n : 0x19e7e0 / 1697760 (11)
 
 # Command
 
+For MAC (this is only the mac address for on-board giga eth, the machine may have other mac, wired or wireless)
+```
+root@winsuntech:~# dd if=/dev/mtdblock0 of=file bs=1 skip=1660976 count=6
+6+0 records in
+6+0 records out
+6 bytes (6 B) copied, 0.00287158 s, 2.1 kB/s
+root@winsuntech:~# cat file | xxd -p
+001e33104005
+root@winsuntech:~# 
+```
 
+For P2P
+```
+root@winsuntech:~# dd if=/dev/mtdblock0 of=file bs=1 skip=1697664 count=20
+20+0 records in
+20+0 records out
+20 bytes (20 B) copied, 0.00301802 s, 6.6 kB/s
+root@winsuntech:~# cat file
+12345678901234567890root@winsuntech:~# 
+```
 
 For S/N
 ```
