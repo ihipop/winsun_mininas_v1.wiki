@@ -1,0 +1,62 @@
+# Release Note 2015-12-12
+
+First Release. 
+
+支持使用U盘更新spi nor flash或emmc image。
+
+更新spi nor flash功能是将U盘上的spi_nor.bin文件完整刷入，会覆盖原有的mac address, p2p id, 和serial number。故此版本不适合用于量产后的产品更新spi nor flash，仅用于工厂需求，将刷过kbl的Barcelona板恢复原始spi_nor.bin。
+
+# U盘文件
+
+用于更新emmc镜像的U盘文件布局如下；
+
+```
+.
+├── boot
+│   ├── bzImage
+│   └── cmdline
+└── emmc.img
+```
+
+其中bzImage是此工具的专用内核，内含initramfs和init script；更新emmc或spi nor flash的功能在init script中；
+
+cmdline是内核启动参数，内容是`console=tty0 console=ttyS0,115200`
+
+emmc.img文件是emmc的镜像文件。
+
+如果用于更新spi nor flash，bzImage/cmdline文件是一样的；emmc.img文件应替换为spi_nor.bin文件；
+
+# U盘使用
+
+Barcelona板应处于关机状态，插入U盘，开机；
+
+开机之后Power LED处于白色慢闪状态；
+
+如果一切顺利，在（两级）内核启动完成后script开始更新spi nor flash或者emmc时，Power LED会进入白色快闪状态；
+
+在操作完成后，Power LED进入白色ON状态，表示成功；
+
+### 错误的情况
+
+1. 如果Power LED OFF，说明script未能找到/dev/sda1设备节点文件；可能是USB接口松动、接触不佳导致；应关闭Barcelona电源，重新插拔USB Drive，重试；
+
+2. 如果Power LED橙色，fast blink，说明script mount /dev/sda1设备节点失败；原因未知；
+
+3. 如果Power LED橙色，slow blink，说明未能找到emmc.img和spi_nor.bin文件；
+
+4. 如果Power LED橙色，ON，说明dd命令返回错误，flash失败；
+
+# 其他
+
+每次只会执行一种操作；如果USB Drive上有spi_nor.bin文件，会执行更新spi nor flash的操作；如果没有spi_nor.bin文件，有emmc.img文件，会执行更新emmc的操作；如果两个文件都有，只会更新spi nor flash，不会更新emmc；
+
+# init源码
+
+
+
+
+
+
+
+
+
