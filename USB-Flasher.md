@@ -52,8 +52,7 @@ Barcelona板应处于关机状态，插入U盘，开机；
 
 # init源码
 
-
-
+https://github.com/matianfu/winsun_mininas_v1/blob/master/template/usb_flash_initramfs/init
 
 
 
